@@ -1,0 +1,6 @@
+Hoàn thành các challenge tại https://speedrunethereum.com/.
+
+Bài tập chia làm 2 phần:
+
+Cá nhân: Hoàn thành toàn bộ các challenge từ 0 đến 5.
+Bài làm đăng github cá nhân, điền link đến repo và screenshot minh chứng submission vào file, đặt tên MSSV.pdf.
