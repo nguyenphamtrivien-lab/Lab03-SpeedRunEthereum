@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab 03 - SpeedRun Ethereum - 23120107</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 12mm 10mm 12mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #1e293b;
+      line-height: 1.35;
+      margin: 0;
+      padding: 0;
+      font-size: 9.2pt;
+    }
+    .header {
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-left h1 {
+      margin: 0 0 2px 0;
+      font-size: 14.5pt;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+    }
+    .header-left p {
+      margin: 0;
+      font-size: 8.8pt;
+      color: #475569;
+    }
+    .badge-done {
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 9pt;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin-bottom: 9px;
+      font-size: 8.8pt;
+    }
+    .info-item strong { color: #0f172a; }
+    .info-item.full { grid-column: 1 / -1; }
+    a {
+      color: #0369a1;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    h2 {
+      font-size: 10.5pt;
+      color: #0f766e;
+      margin: 9px 0 5px 0;
+      padding-left: 7px;
+      border-left: 3px solid #0f766e;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.7pt;
+      margin-bottom: 8px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .status-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-weight: 700;
+      font-size: 7pt;
+      padding: 1.5px 5px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.3pt;
+    }
+    .proof-section {
+      page-break-inside: avoid;
+    }
+    .screenshot-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .screenshot-box img {
+      width: 100%;
+      max-height: 112mm;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+    .caption {
+      margin-top: 4px;
+      font-size: 8pt;
+      color: #475569;
+      font-style: italic;
+    }
+    .footer-note {
+      margin-top: 7px;
+      font-size: 7.8pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <h1>BÁO CÁO BÀI TẬP LAB 03 — SPEEDRUN ETHEREUM</h1>
+      <p>Phần Cá nhân: Hoàn thành Challenges #0 – #5 (Scaffold-ETH 2 · Hardhat · Ethereum Sepolia)</p>
+    </div>
+    <div class="badge-done">6 / 6 ACCEPTED</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-item"><strong>Họ và tên:</strong> Nguyễn Phạm Trí Viễn</div>
+    <div class="info-item"><strong>MSSV:</strong> 23120107</div>
+    <div class="info-item"><strong>Nền tảng:</strong> <a href="https://speedrunethereum.com/">https://speedrunethereum.com/</a></div>
+    <div class="info-item"><strong>Mạng triển khai:</strong> Ethereum Sepolia Testnet</div>
+    <div class="info-item full">
+      <strong>GitHub Repository:</strong>
+      <a href="https://github.com/nguyenphamtrivien-lab/Lab03-SpeedRunEthereum">https://github.com/nguyenphamtrivien-lab/Lab03-SpeedRunEthereum</a>
+    </div>
+    <div class="info-item"><strong>Builder Wallet (SRE):</strong> <span class="mono">0xB929...a9Ba</span> (60 / 140 XP)</div>
+    <div class="info-item"><strong>Deployer Wallet:</strong> <span class="mono">0xA6002A186DB622236fa6E0B7318652caBd6304d1</span></div>
+  </div>
+
+  <h2>1. Tổng hợp kết quả 6 Challenge (#0 – #5)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 3.5%;">#</th>
+        <th style="width: 15.5%;">Challenge</th>
+        <th style="width: 10%;">Unit Tests</th>
+        <th style="width: 33%;">Verified Contract (Sepolia Etherscan)</th>
+        <th style="width: 28%;">Live Frontend (Vercel)</th>
+        <th style="width: 10%;">Trạng thái</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>0</strong></td>
+        <td><strong>Tokenization</strong><br/><span class="mono">YourCollectible</span></td>
+        <td>3 / 3 pass</td>
+        <td><a class="mono" href="https://sepolia.etherscan.io/address/0xa711dd39cc5636510f7d73b60f74c83e7c1e9428">sepolia.etherscan.io/address/0xa711dd39cc5636510f7d73b60f74c83e7c1e9428</a></td>
+        <td><a class="mono" href="https://lab03-ch0-tokenization-23120107.vercel.app">https://lab03-ch0-tokenization-23120107.vercel.app</a></td>
+        <td><span class="status-pill">ACCEPTED</span></td>
+      </tr>
+      <tr>
+        <td><strong>1</strong></td>
+        <td><strong>Crowdfunding</strong><br/><span class="mono">CrowdFund</span></td>
+        <td>13 / 13 pass</td>
+        <td><a class="mono" href="https://sepolia.etherscan.io/address/0x4edc08697f46478051b951515664fa5de67dc92d">sepolia.etherscan.io/address/0x4edc08697f46478051b951515664fa5de67dc92d</a></td>
+        <td><a class="mono" href="https://lab03-ch1-crowdfunding-23120107.vercel.app">https://lab03-ch1-crowdfunding-23120107.vercel.app</a></td>
+        <td><span class="status-pill">ACCEPTED</span></td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td><strong>Token Vendor</strong><br/><span class="mono">Vendor</span></td>
+        <td>13 / 13 pass</td>
+        <td><a class="mono" href="https://sepolia.etherscan.io/address/0x0bd56f7d3197265edc19d4e229a810c7bf277353">sepolia.etherscan.io/address/0x0bd56f7d3197265edc19d4e229a810c7bf277353</a></td>
+        <td><a class="mono" href="https://lab03-ch2-vendor-23120107.vercel.app">https://lab03-ch2-vendor-23120107.vercel.app</a></td>
+        <td><span class="status-pill">ACCEPTED</span></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td><strong>Dice Game</strong><br/><span class="mono">RiggedRoll</span></td>
+        <td>8 / 8 pass</td>
+        <td><a class="mono" href="https://sepolia.etherscan.io/address/0x750b855dcde7eff8a07a1a52a1c924c7b633743c">sepolia.etherscan.io/address/0x750b855dcde7eff8a07a1a52a1c924c7b633743c</a></td>
+        <td><a class="mono" href="https://lab03-ch3-dice-23120107.vercel.app">https://lab03-ch3-dice-23120107.vercel.app</a></td>
+        <td><span class="status-pill">ACCEPTED</span></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td><strong>Build a DEX</strong><br/><span class="mono">DEX</span></td>
+        <td>12 / 12 pass</td>
+        <td><a class="mono" href="https://sepolia.etherscan.io/address/0xd04117531f2a7b4be2dab9fe717fc2c79c0c3576">sepolia.etherscan.io/address/0xd04117531f2a7b4be2dab9fe717fc2c79c0c3576</a></td>
+        <td><a class="mono" href="https://lab03-ch4-dex-23120107.vercel.app">https://lab03-ch4-dex-23120107.vercel.app</a></td>
+        <td><span class="status-pill">ACCEPTED</span></td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td><strong>Oracles</strong><br/><span class="mono">OptimisticOracle</span></td>
+        <td>81 / 81 pass</td>
+        <td><a class="mono" href="https://sepolia.etherscan.io/address/0xcc448d4028d8f96c1488a36bf826887e290d56b6">sepolia.etherscan.io/address/0xcc448d4028d8f96c1488a36bf826887e290d56b6</a></td>
+        <td><a class="mono" href="https://lab03-ch5-oracles-23120107.vercel.app">https://lab03-ch5-oracles-23120107.vercel.app</a></td>
+        <td><span class="status-pill">ACCEPTED</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="proof-section">
+    <h2>2. Minh chứng Submission trên SpeedRun Ethereum</h2>
+    <div class="screenshot-box">
+      <img src="screenshots/speedrun_submissions_0_to_5.jpg" alt="SpeedRun Ethereum Submission Proof Challenges 0-5" />
+      <div class="caption">
+        Hình 1: Trang Portfolio SpeedRun Ethereum (ví 0xB929...a9Ba, 60 / 140 XP) xác nhận trạng thái ACCEPTED cho toàn bộ 6 Challenge từ #0 đến #5.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Nguyễn Phạm Trí Viễn — MSSV: 23120107</span>
+    <span>130 / 130 unit tests passed · 14 / 14 contracts verified trên Sepolia Etherscan</span>
+  </div>
+</body>
+</html>
